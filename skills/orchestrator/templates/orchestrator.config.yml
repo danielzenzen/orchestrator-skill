@@ -1,0 +1,37 @@
+# Orchestrator settings for this project. Change only with the owner or by a ruling logged in docs/decisions.md.
+
+goal:
+  credo: "<one line: what complete looks like>"
+  metric: "<how progress is counted, e.g. open issues, modules migrated, tests green>"
+  report: docs/reports/            # generated reports explain why the metric moved
+
+models:                            # any provider; the skill only uses the three roles
+  strong: claude-opus-5-6          # or any provider/model id; orchestration, specs, plans, reviews, risky work
+  medium: claude-sonnet-5-6        # design, copy, multilingual reading, prototypes
+  small: claude-haiku-5-5          # executes written plans, mechanical work
+
+harness: auto                      # auto | nodeterm | opencode | claude-code | terminal (references/harnesses.md)
+
+workers:
+  max_parallel: 8                  # a ceiling; check free memory before every start
+  idle_minutes: 45                 # watchdog threshold for scripts/lanes.sh
+  test_slots: 3                    # heavy suites share these
+  prefer_visible_workers: true     # nodes/sessions the owner can open, subagents only for short checks
+
+budget:
+  weekly_ceiling_percent: 85       # above this, no new rounds; the rest is reserve for urgent fixes
+
+night:
+  window: "22:00-07:00"
+  keep_queue_until: "07:00"
+  restart_failed_services: false   # set true only by an owner decision
+
+alarms:
+  channel: "<ntfy topic | mail | none>"
+  owner: orchestrator              # every alarm names who acts
+
+files:
+  decisions: docs/decisions.md
+  wiki: wiki/
+  status: docs/next-session.md
+  queue: work/queue.md

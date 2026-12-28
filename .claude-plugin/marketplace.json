@@ -1,0 +1,7 @@
+{
+  "name": "orchestrator-skill",
+  "owner": { "name": "Daniel Zenzen" },
+  "plugins": [
+    { "name": "orchestrator", "source": "./", "description": "Orchestrator mode for long-lived projects" }
+  ]
+}

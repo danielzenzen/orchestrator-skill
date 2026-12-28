@@ -1,0 +1,8 @@
+{
+  "name": "orchestrator",
+  "description": "Run a project with many coding agents in parallel: briefed lanes in git worktrees, merge queue, watchdog, decision log, project wiki, model tiers, human approval.",
+  "version": "0.3.0",
+  "author": { "name": "Daniel Zenzen" },
+  "license": "MIT",
+  "keywords": ["orchestration", "multi-agent", "coding-agents", "git-worktree", "merge-queue", "human-in-the-loop"]
+}
